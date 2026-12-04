@@ -7,6 +7,7 @@ import { LocationProvider } from "@/components/providers/LocationProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingExtras } from "@/components/layout/FloatingExtras";
+import { ScrollToTopOnRouteChange } from "@/components/layout/ScrollToTopOnRouteChange";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -63,6 +64,7 @@ export default function RootLayout({
         </a>
 
         <LocationProvider>
+          <ScrollToTopOnRouteChange />
           <Header />
           <main id="main-content" className="flex-1">
             {children}
