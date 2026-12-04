@@ -34,19 +34,32 @@ export function Header() {
         scrolled ? "shadow-[0_6px_24px_rgba(22,43,58,0.06)]" : ""
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:gap-4 lg:px-8 lg:py-3">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2"
+          className="flex min-w-0 items-center gap-2 rounded-lg py-0.5 focus-visible:outline-2 lg:gap-2.5 lg:py-1"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--primary)] font-heading text-sm font-bold text-white shadow-xs">
-            {siteConfig.logoMark}
+          <span
+            aria-hidden="true"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-white shadow-xs lg:h-10 lg:w-10 lg:rounded-xl"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4.5 w-4.5 lg:h-5 lg:w-5"
+            >
+              <path d="M7 4.5C5.2 4.5 4 6 4 8c0 2.7 1.2 4.3 1.7 7.1.3 1.8.8 4.4 2.1 4.4 1.1 0 1.5-1.9 2.2-3.5.5-1.1 1.2-1.5 2-1.5s1.5.4 2 1.5c.7 1.6 1.1 3.5 2.2 3.5 1.3 0 1.8-2.6 2.1-4.4C18.8 12.3 20 10.7 20 8c0-2-1.2-3.5-3-3.5-1.5 0-2.6.8-3.5 1.2-.9.4-2.1.4-3 0C9.6 5.3 8.5 4.5 7 4.5Z" />
+            </svg>
           </span>
-          <div className="leading-tight">
-            <span className="block font-heading text-base font-bold text-[var(--heading)] sm:text-lg">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate whitespace-nowrap font-heading text-base font-bold text-[var(--heading)] sm:text-lg">
               {siteConfig.name}
             </span>
-            <span className="block text-[11px] font-medium text-[var(--muted)]">
+            <span className="hidden text-[11px] font-medium text-[var(--muted)] lg:block">
               Jaipur Multi-Centre Clinic
             </span>
           </div>
@@ -72,15 +85,16 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <Button
-            href={`/appointment?location=${selectedLocation.id}`}
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
-            <Calendar className="h-4 w-4" aria-hidden="true" />
-            <span>Book Appointment</span>
-          </Button>
+        <div className="flex items-center gap-2">
+          <div className="hidden lg:block">
+            <Button
+              href={`/appointment?location=${selectedLocation.id}`}
+              size="sm"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <span>Book Appointment</span>
+            </Button>
+          </div>
 
           <button
             type="button"
@@ -88,7 +102,7 @@ export function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex items-center justify-center rounded-xl border border-[var(--border)] bg-white p-2.5 text-[var(--heading)] hover:bg-[var(--bg-mint)] lg:hidden"
+            className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-white p-1.5 text-[var(--heading)] hover:bg-[var(--bg-mint)] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

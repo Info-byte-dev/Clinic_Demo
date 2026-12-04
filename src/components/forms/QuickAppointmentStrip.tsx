@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { locations } from "@/data/locations";
 import { treatments } from "@/data/treatments";
 import { useLocationContext } from "@/components/providers/LocationProvider";
@@ -110,18 +110,46 @@ export function QuickAppointmentStrip() {
             ))}
           </select>
         </div>
-        <div>
+        <div className="relative">
           <label htmlFor="quick-date" className="sr-only">
             Preferred Date
           </label>
+          <div
+            className={`${inputBaseClass} flex min-h-[42px] items-center justify-between gap-2`}
+          >
+            <span
+              className={
+                date ? "text-[var(--heading)]" : "text-[var(--muted)]/80"
+              }
+            >
+              {date
+                ? new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })
+                : "Preferred date"}
+            </span>
+            <Calendar
+              className="h-4 w-4 shrink-0 text-[var(--muted)]"
+              aria-hidden="true"
+            />
+          </div>
           <input
             id="quick-date"
             type="date"
             min={minDate}
             value={date}
             onChange={(e) => setDate(e.target.value)}
+            onClick={(e) => {
+              try {
+                e.currentTarget.showPicker?.();
+              } catch {
+                // Ignore on browsers where showPicker is unsupported
+              }
+            }}
             aria-label="Preferred Date"
-            className={inputBaseClass}
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </div>
         <Button type="submit" className="w-full">
